@@ -104,3 +104,9 @@ nav a[aria-current]{text-shadow:0 0 12px #a1d5ff}
 .walkthrough{display:block;width:100%;aspect-ratio:1200/760;border:1px solid #c2e2ff40;border-radius:18px;background:#081421;view-transition-name:stackatlas}
 .tour{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:18px 0 36px;color:#b9cbe5;font-size:15px}
 .tour a.pill{display:inline-flex;width:fit-content;text-decoration:none}
+
+/* Shade the reading area while leaving the sunlit edges of the sea open. */
+.index .sky:after,.contact .sky:after{background:radial-gradient(ellipse 40% 47% at 50% 52%,#041232bb 10%,#06143680 52%,transparent 100%),linear-gradient(#020a235c,transparent 24%,transparent 69%,#03091cd9)}
+.intro,.contact main{text-shadow:0 2px 14px #03143270}
+.intro a,.contact .pill{text-shadow:none}
+@media(max-width:800px){.index .sky:after,.contact .sky:after{background:linear-gradient(#03123166,#04133438 20%,#031130aa 43%,#041431a6 63%,#03091cde)}}

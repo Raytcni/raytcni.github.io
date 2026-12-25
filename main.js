@@ -40,6 +40,59 @@ let moon,horizon
 function disk(c,x,y,r,color){
  c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,PI*2);c.fill()
 }
+// One minute per cycle. Keep the same light when navigating between pages.
+let lightTime=0
+try {lightTime=Number(sessionStorage.rnLight)||0}catch{}
+addEventListener('pagehide',()=>{try{sessionStorage.rnLight=lightTime}catch{}})
+const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+function clouds(seed){
+ const layer=document.createElement('canvas'),c=layer.getContext('2d')
+ layer.width=600;layer.height=180
+ const rand=()=> (seed=seed*16807%2147483647)/2147483647
+ for(let j=0;j<100;j++){
+  const f=rand()*2-1,bulge=(1-Math.abs(f))*(.7+.3*cos(f*10))
+  const x=300+f*230,y=120-bulge*rand()*64,r=18+rand()*30+bulge*24
+  const g=c.createRadialGradient(x,y,0,x,y,r)
+  g.addColorStop(0,'#ffffff60');g.addColorStop(.65,'#f3f9ff36');g.addColorStop(1,'#bdd9ff00')
+  disk(c,x,y,r,g)
+ }
+ return layer
+}
+const mist=[clouds(79),clouds(17),clouds(385)]
+function atmosphere(){
+ const phase=lightTime/60
+ const rise=smooth((phase-.07)/.34),fall=smooth((phase-.55)/.4)
+ const sun=rise-fall,dusk=4*sun*(1-sun),night=1-smooth(sun*2.4)
+ const day=smooth((sun-.43)/.57)
+ function tone(a,b,c){
+  return 'rgb('+a.map((v,i)=>Math.round(v*night+b[i]*(1-night-day)+c[i]*day)).join(',')+')'
+ }
+ const skyColor=ctx.createLinearGradient(0,0,0,horizon)
+ skyColor.addColorStop(0,tone([2,6,25],[26,26,80],[12,76,153]))
+ skyColor.addColorStop(.54,tone([9,22,66],[139,72,133],[58,157,217]))
+ skyColor.addColorStop(.82,tone([20,49,103],[243,122,95],[117,197,235]))
+ skyColor.addColorStop(1,tone([81,142,194],[255,203,121],[201,234,253]))
+ ctx.fillStyle=skyColor;ctx.fillRect(0,0,w,horizon+2)
+ ctx.save();ctx.beginPath();ctx.rect(0,0,w,horizon);ctx.clip()
+ const moonlight=1-smooth(sun*4.3)
+ if(moonlight>0){ctx.globalAlpha=moonlight;ctx.drawImage(sky,0,h*.14*(1-moonlight),w,h)}
+ const radius=Math.min(w*.052,h*.058),y=horizon+radius*1.4-(h*.405+radius*1.4)*sun
+ if(sun>0){
+  ctx.globalAlpha=smooth(sun*4)
+  const glow=ctx.createRadialGradient(moon,y,radius*.6,moon,y,radius*6)
+  glow.addColorStop(0,'#ffffdf');glow.addColorStop(.19,'#ffdd8e80');glow.addColorStop(1,'#ffc27b00')
+  disk(ctx,moon,y,radius*6,glow);disk(ctx,moon,y,radius,tone([255,171,113],[255,220,138],[255,253,226]))
+ }
+ for(let j=0;j<6;j++){
+  const width=Math.min(w*.52,510)*(.56+.42*(j%3)/2)
+  const x=((t*(6+j*1.4)+(w+width)*[.17,.48,.86,.66,.04,.95][j])%(w+width))-width
+  ctx.globalAlpha=(.095+.38*day+.19*dusk)*(.76+.23*sin(t*.39+j))
+  ctx.drawImage(mist[j%3],x,h*[.19,.05,.31,.42,.37,.13][j]+5*sin(t*.29+j),width,width*.24)
+ }
+ ctx.restore()
+ return {tone,night}
+}
+
 function resize(){
  const d=Math.min(devicePixelRatio,1.65)
  w=innerWidth;h=innerHeight
@@ -48,9 +101,6 @@ function resize(){
  const narrow=w<720
  moon=w*(narrow?.82:.80);horizon=h*.64
  const y=narrow?Math.max(106,h*.18):h*.24,r=Math.min(w*.052,h*.058)
- const grad=s.createLinearGradient(0,0,0,horizon)
- grad.addColorStop(0,'#020619');grad.addColorStop(.68,'#0d2050');grad.addColorStop(.95,'#214b87');grad.addColorStop(1,'#518ec2')
- s.fillStyle=grad;s.fillRect(0,0,w,h)
  function glow(radius,color){
  const g=s.createRadialGradient(moon,y,0,moon,y,radius)
  g.addColorStop(0,color);g.addColorStop(1,'transparent');disk(s,moon,y,radius,g)
@@ -67,9 +117,9 @@ function resize(){
  s.restore();draw()
 }
 function draw(){
- ctx.drawImage(sky,0,0,w,h)
+ const {tone,night}=atmosphere()
  for(const [x,y,k] of stars){
- ctx.globalAlpha=(.55+.35*sin(t*2+100*k))*(1-y*.7)
+ ctx.globalAlpha=night*(.55+.35*sin(t*2+100*k))*(1-y*.7)
  disk(ctx,w*x,y*horizon,k*1.1+.18,'#eefaff')
  }
  const cycle=Math.floor((t+5)/7),p=((t+5)%7)/1.14
@@ -77,16 +127,21 @@ function draw(){
  const x=w*(.38+.48*(.5+.5*cos(cycle*13.8))-.29*p),y=h*(.07+.065*sin(cycle*7)+.19*p)
  const dx=w*.116,dy=-h*.076,g=ctx.createLinearGradient(x,y,x+dx,y+dy)
  g.addColorStop(0,'white');g.addColorStop(1,'#80ddff00')
- ctx.globalAlpha=sin(PI*p);ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x,y-1.2);ctx.lineTo(x+dx,y+dy);ctx.lineTo(x,y+1.2);ctx.fill()
+ ctx.globalAlpha=night*sin(PI*p);ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(x,y-1.2);ctx.lineTo(x+dx,y+dy);ctx.lineTo(x,y+1.2);ctx.fill()
  disk(ctx,x,y,1.7,'white')
  }
  ctx.globalAlpha=1
+ const glint=tone([229,251,255],[255,203,124],[255,255,220])
  const ridge=ctx.createLinearGradient(0,0,w,0)
  for(const [u,c] of [[0,'#488edf'],[.5,'#4777c5'],[.86,'#71bfff'],[1,'#ecfdff']]){
  const z=moon/w
- ridge.addColorStop(z*u,c);if(z*(2-u)<=1)ridge.addColorStop(z*(2-u),c)
+ const tint=u===1?glint:c;ridge.addColorStop(z*u,tint);if(z*(2-u)<=1)ridge.addColorStop(z*(2-u),tint)
  }
  ridge.addColorStop(1,'#559bdf')
+ const deep=tone([2,14,44],[23,24,63],[4,53,95])
+ const surface=tone([13,64,128],[139,76,122],[20,137,178])
+ const sea=ctx.createLinearGradient(0,horizon,0,h)
+ sea.addColorStop(0,surface);sea.addColorStop(1,deep)
  const count=90,step=Math.max(4,w/260)
  for(let i=0;i<count;i++){
  const v=i/count,z=v*v,base=horizon+h*.46*z,amp=h*(.001+z*.055),phase=12*v-t*1.4
@@ -98,21 +153,21 @@ function draw(){
  ctx.beginPath();ctx.moveTo(0,height(0))
  for(let x=step;x<w+step;x+=step)ctx.lineTo(x,height(x))
  ctx.lineTo(w,h+200);ctx.lineTo(0,h+200);ctx.closePath()
- ctx.fillStyle='rgb('+Math.round(13-10*v)+','+Math.round(64-50*v)+','+Math.round(128-84*v)+')';ctx.fill()
+ ctx.fillStyle=sea;ctx.fill()
  ctx.globalAlpha=.14+.18*(1+sin(i*1.8+t))*(1-v*.6)
  ctx.strokeStyle=ridge;ctx.lineWidth=.7+v*.75;ctx.stroke()
  for(let j=0;j<9;j++){
  const k=i*71+j*113,q=sin(k*19.47+t*.47)
  const x=moon+q*q*q*(.065+.23*v)*w+sin(phase*2)*v*25
  ctx.globalAlpha=(.5+.5*sin(k*7+t*3))*(1-Math.abs(q)**2)*(.9-.58*v)
- ctx.fillStyle='#e5fbff';ctx.fillRect(x,height(x),1+(1+cos(k+t))*w*(.003+.012*z),.8+z*1.4)
+ ctx.fillStyle=glint;ctx.fillRect(x,height(x),1+(1+cos(k+t))*w*(.003+.012*z),.8+z*1.4)
  }
  ctx.globalAlpha=1
  }
  if(body.classList.contains("index"))shoals()
 }
 function animate(now){
- if(now-last>32){t+=Math.min(now-last,65)*.00066;last=now;pos+=(aim-pos)*.065;side+=(mx-side)*.065;draw()}
+ if(now-last>32){const dt=Math.min(now-last,65)/1000;lightTime=(lightTime+dt)%60;t+=dt*.66;last=now;pos+=(aim-pos)*.065;side+=(mx-side)*.065;draw()}
  frame=requestAnimationFrame(animate)
 }
 function sync(){
