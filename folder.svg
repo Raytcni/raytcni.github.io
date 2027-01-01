@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2360" viewBox="0 0 450 590" preserveAspectRatio="none" fill="none">
+ <defs>
+  <linearGradient id="sheet" x2=".1" y2="1">
+   <stop stop-color="#eafaff"/><stop offset=".04" stop-color="#b6c8dc"/><stop offset=".13" stop-color="#f2faff"/><stop offset=".65" stop-color="#b7d0d9"/><stop offset=".95" stop-color="#fff"/><stop offset="1" stop-color="#9db0ca"/>
+  </linearGradient>
+  <linearGradient id="inner" x2="1" y2=".1">
+   <stop stop-color="#b4dce0"/><stop offset=".1" stop-color="#203841"/><stop offset=".27" stop-color="#112733"/><stop offset=".66" stop-color="#06101a"/><stop offset=".91" stop-color="#214251"/><stop offset=".99" stop-color="#83b8c8"/>
+  </linearGradient>
+  <linearGradient id="rim" x2="1" y2="0">
+   <stop stop-color="#f9ffff"/><stop offset=".03" stop-color="#88cad8"/><stop offset=".085" stop-color="#b6fbff"/><stop offset=".13" stop-color="#739fa6"/><stop offset=".62" stop-color="#70888c"/><stop offset=".91" stop-color="#84e6f3"/><stop offset="1" stop-color="#c9fcff"/>
+  </linearGradient>
+  <linearGradient id="spine" x2="1" y2="0">
+   <stop stop-color="#fff" stop-opacity=".94"/><stop offset=".12" stop-color="#e3fffa" stop-opacity=".48"/><stop offset=".32" stop-color="#578f9a" stop-opacity=".48"/><stop offset=".41" stop-color="#cef8ff" stop-opacity=".75"/><stop offset=".54" stop-color="#386774" stop-opacity=".41"/><stop offset=".83" stop-color="#15455a" stop-opacity=".3"/><stop offset=".9" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#77c2c9" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="frost" x2="0" y2="1">
+   <stop stop-color="#e1fcff" stop-opacity=".64"/><stop offset=".014" stop-color="#a4ddec" stop-opacity=".46"/><stop offset=".05" stop-color="#6bafbe" stop-opacity=".36"/><stop offset=".16" stop-color="#416e7c" stop-opacity=".09"/><stop offset=".5" stop-color="#04131f" stop-opacity=".27"/><stop offset=".82" stop-color="#012233" stop-opacity=".14"/><stop offset=".98" stop-color="#2faec6" stop-opacity=".2"/><stop offset="1" stop-color="#bcffff" stop-opacity=".88"/>
+  </linearGradient>
+  <radialGradient id="edge" cx=".95" cy=".98" r=".79">
+   <stop stop-color="#abffff" stop-opacity=".85"/><stop offset=".13" stop-color="#13acc3" stop-opacity=".42"/><stop offset=".48" stop-color="#236386" stop-opacity=".06"/><stop offset="1" stop-color="#08101e" stop-opacity=".03"/>
+  </radialGradient>
+  <linearGradient id="clip" x2="1" y2=".2">
+   <stop stop-color="#efffff"/><stop offset=".08" stop-color="#202731"/><stop offset=".19" stop-color="#00050b"/><stop offset=".78" stop-color="#141a21"/><stop offset=".92" stop-color="#07070b"/><stop offset="1" stop-color="#bcccd2"/>
+  </linearGradient>
+  <linearGradient id="wire" x2=".14" y2="1">
+   <stop stop-color="#f6ffff"/><stop offset=".2" stop-color="#728493"/><stop offset=".47" stop-color="#fafcff"/><stop offset=".6" stop-color="#536676"/><stop offset=".9" stop-color="#a8c9d6"/><stop offset="1" stop-color="#fff"/>
+  </linearGradient>
+  <filter id="shadow" x="-60%" y="-40%" width="220%" height="210%"><feDropShadow dx="1" dy="5" stdDeviation="4" flood-color="#010b19" flood-opacity=".85"/></filter>
+  <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".76" numOctaves="3" stitchTiles="stitch"/></filter>
+  <path id="face" d="M10 25Q10 19 25 20L416 32Q425 32 425 43L415 551Q415 563 404 563L10 565Z"/>
+  <clipPath id="trim"><use href="#face"/></clipPath>
+  <path id="clasp" d="M396 237V245Q396 248 391 249L352 256C346 257 345 246 340 249C331 254 333 269 339 272C344 275 346 264 352 265L392 272Q396 273 396 277V286"/>
+  <path id="pin" d="M90 25C90 9 73 8 73 23L72 99C72 112 90 112 90 99V48"/>
+ </defs>
+ <path fill="#256478" stroke="#abf9f8" d="M33 33L402 46L408 289L440 303L435 530Q435 541 424 542L64 566Z"/>
+ <path d="M34 34L384 5L401 89L429 521L75 544Z" fill="url(#sheet)" stroke="#f4ffff"/>
+ <path d="M38 29L392 14L406 83L391 568L54 572Z" fill="url(#sheet)" stroke="#e0f8ff"/>
+ <path d="M25 28L399 37L403 576L49 580Z" fill="url(#sheet)" stroke="#d1f0fd"/>
+ <use href="#face" fill="url(#inner)"/>
+ <g clip-path="url(#trim)">
+  <g filter="url(#blur)">
+   <path fill="#91cbd4" opacity=".28" d="M32 39L412 51L405 540L34 552Z"/>
+   <path fill="url(#inner)" d="M12 94L401 103L398 559L15 570Z"/>
+   <path stroke="#dbffff" stroke-width="14" opacity=".3" d="M423 35L406 560"/>
+   <path stroke="#08141a" stroke-width="21" opacity=".35" d="M407 239L411 292"/>
+  </g>
+  <use href="#face" fill="url(#frost)"/><use href="#face" fill="url(#edge)"/>
+  <path d="M9 18H52L47 567H5Z" fill="url(#spine)"/>
+  <path d="M49 23L43 566" stroke="#bce9ef" stroke-opacity=".42"/>
+  <rect x="10" y="17" width="420" height="550" filter="url(#grain)" opacity=".055"/>
+ </g>
+ <use href="#face" stroke="url(#rim)" stroke-width="1.65"/>
+ <!-- The raised seam and clear inner lip catch different highlights. -->
+ <path d="M52 28L47 558M60 29L55 558" stroke="#08242d" stroke-opacity=".55" stroke-width=".85"/>
+ <path d="M53 28L48 558M61 29L56 558" stroke="#e3ffff" stroke-opacity=".28" stroke-width=".7"/>
+ <path d="M37 26L414 37Q419 37 419 45L409 550Q409 558 400 558L38 560" stroke="#e0ffff" stroke-opacity=".34" stroke-width=".8"/>
+ <path d="M38 28L412 39Q417 39 417 45L407 549Q407 556 400 556L38 558" stroke="#022531" stroke-opacity=".42"/>
+ <path d="M126 22L382 9M220 25L392 17M61 570L401 569M61 576L401 574" stroke="#6e96ab" stroke-width=".9" stroke-opacity=".82"/>
+ <path d="M193 18L382 8M238 23L392 16M61 567L399 566M61 572L401 571" stroke="#fff" stroke-opacity=".82"/>
+ <path d="M17 40L13 539M422 56L419 200M419 308L414 534" stroke="#deffff" stroke-opacity=".6" stroke-width="1.2"/>
+ <g filter="url(#shadow)" stroke="#03101d" stroke-width="4">
+  <use href="#clasp"/><use href="#pin"/><path d="M396 231H429V286H396Z" fill="#061322"/>
+ </g>
+ <g stroke-linejoin="round">
+  <path d="M393 230L430 229L431 287L394 288Z" fill="url(#clip)" stroke="#d2e5ee" stroke-width=".7"/>
+  <path d="M395 235L396 284M399 237L400 282" stroke="#34414e"/>
+  <path d="M401 233H426M401 284H427" stroke="#b0cbd3" stroke-width=".85"/>
+  <path d="M403 235H427V245L403 262Z" fill="#6f8999" opacity=".13"/>
+  <path d="M394 232V248M395 272V287" stroke="#86adbc" stroke-width="2"/>
+  <g stroke-width="4" stroke="#041018" stroke-linecap="round"><use href="#clasp"/><use href="#pin"/></g>
+  <g stroke-width="2.2" stroke="url(#wire)" stroke-linecap="round"><use href="#clasp"/><use href="#pin"/></g>
+  <g stroke-width=".8" stroke="#f6ffff" transform="translate(-.6 -.6)"><use href="#clasp"/><use href="#pin"/></g>
+ </g>
+</svg>
